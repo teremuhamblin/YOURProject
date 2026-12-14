@@ -4,6 +4,8 @@
 
 **Template GitHub minimaliste, universel et compatible avec tous les langages.**
 
+**Version stable : `v2.0.0` — Quantum-Era Edition**
+
 ---
 
 [![Universal Pipeline](https://github.com/teremuhamblin/YOURProject/actions/workflows/pipeline.yml/badge.svg)](https://github.com/teremuhamblin/YOURProject/actions/workflows/pipeline.yml)
@@ -26,6 +28,7 @@
 
 - [Présentation](#-présentation)
 - [Fonctionnalités](#-fonctionnalités)
+- [Version](#-version)
 - [Démarrage rapide](#-démarrage-rapide)
 - [Structure du dépôt](#-structure-du-dépôt)
 - [Fonctionnement de la CI](#️-fonctionnement-de-la-ci)
@@ -44,6 +47,18 @@ YOURProject fournit une base propre, légère et immédiatement fonctionnelle po
 - **Tolérant** : si le langage n'est pas reconnu, le workflow se termine sans erreur.
 - **Léger** : uniquement GitHub Actions, sans dépendance externe.
 - **Documenté** : site publié sur GitHub Pages.
+
+## 📦 Version
+
+| Élément | Valeur |
+|---------|--------|
+| Release stable | `v2.0.0` |
+| Édition | Quantum-Era Edition |
+| Schéma | [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) |
+| Détails | [VERSION.adoc](./VERSION.adoc) |
+| Historique | [CHANGELOG.adoc](./CHANGELOG.adoc) |
+
+Les releases utilisent le format `MAJOR.MINOR.PATCH` : les changements incompatibles augmentent `MAJOR`, les fonctionnalités rétrocompatibles augmentent `MINOR` et les corrections augmentent `PATCH`. Les préversions sont identifiées avec `-alpha`, `-beta` ou `-rc`.
 
 ## 🚀 Démarrage rapide
 
