@@ -15,14 +15,23 @@ jobs:
       # --- Detect language ---
       - name: Detect language
         run: |
-          if [ -f package.json ]; then echo "NODE" > lang.txt
-          elif [ -f requirements.txt ]; then echo "PYTHON" > lang.txt
-          elif ls *.java 1> /dev/null 2>&1; then echo "JAVA" > lang.txt
-          elif ls *.go 1> /dev/null 2>&1; then echo "GO" > lang.txt
-          elif ls *.rs 1> /dev/null 2>&1; then echo "RUST" > lang.txt
-          elif ls *.csproj 1> /dev/null 2>&1; then echo ".NET" > lang.txt
-          else echo "UNKNOWN" > lang.txt
+          echo "Detecting project language..."
+          if [ -f package.json ]; then
+            echo "NODE" > lang.txt
+          elif [ -f requirements.txt ]; then
+            echo "PYTHON" > lang.txt
+          elif ls *.java 1> /dev/null 2>&1; then
+            echo "JAVA" > lang.txt
+          elif ls *.go 1> /dev/null 2>&1; then
+            echo "GO" > lang.txt
+          elif ls *.rs 1> /dev/null 2>&1; then
+            echo "RUST" > lang.txt
+          elif ls *.csproj 1> /dev/null 2>&1; then
+            echo ".NET" > lang.txt
+          else
+            echo "UNKNOWN" > lang.txt
           fi
+          echo "Detected: $(cat lang.txt)"
 
       # --- Build ---
       - name: Build
@@ -37,7 +46,7 @@ jobs:
             "GO") go build ./... ;;
             "RUST") cargo build ;;
             ".NET") dotnet build ;;
-            *) echo "No build system detected." ;;
+            *) echo "No build system detected. Skipping." ;;
           esac
 
       # --- Test ---
@@ -53,12 +62,12 @@ jobs:
             "GO") go test ./... || echo "No tests" ;;
             "RUST") cargo test || echo "No tests" ;;
             ".NET") dotnet test || echo "No tests" ;;
-            *) echo "No test system detected." ;;
+            *) echo "No test system detected. Skipping." ;;
           esac
 
       # --- Deploy ---
       - name: Deploy
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           echo "Deploying project..."
           echo "This is a universal deploy step."
