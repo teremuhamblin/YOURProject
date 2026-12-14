@@ -1,13 +1,54 @@
 = VERSION — YOURProject
+:toc:
+:sectnums:
 
 == Version actuelle
-v2.0.0 — Quantum‑Era Edition
 
-== Politique de versioning
-SemVer 2.0.0
-MAJOR.MINOR.PATCH
+[cols="1,3"]
+|===
+|Version |`v2.0.0`
+|Édition |Quantum-Era Edition
+|Statut |Stable
+|Schéma |https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0]
+|===
 
-== Règles
-- MAJOR : rupture ou refonte
-- MINOR : ajout de fonctionnalités
-- PATCH : corrections
+La version publiée est la référence officielle. Toute release doit conserver la cohérence entre `VERSION.adoc`, `CHANGELOG.adoc`, les tags Git et la documentation du projet.
+
+== Convention de version
+
+Le numéro suit le format :
+
+[source,text]
+----
+MAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]
+----
+
+Avec les préfixes Git suivants :
+
+* `vMAJOR.MINOR.PATCH` pour un tag de release stable.
+* `vMAJOR.MINOR.PATCH-alpha.N`, `-beta.N` ou `-rc.N` pour une préversion.
+* Les métadonnées de build peuvent être ajoutées après `+` lorsqu'elles apportent une information nécessaire.
+
+== Règles d'évolution
+
+[cols="1,3"]
+|===
+|MAJOR |Modification incompatible, suppression, changement de contrat ou refonte majeure.
+|MINOR |Ajout rétrocompatible d'une fonctionnalité ou amélioration significative.
+|PATCH |Correction rétrocompatible, sécurité, documentation applicable au runtime ou correction de déploiement.
+|===
+
+Les préversions ne sont pas considérées comme des releases stables.
+
+== Processus de release
+
+. Vérifier que la branche ciblée passe intégralement la CI.
+. Documenter les changements dans `CHANGELOG.adoc`.
+. Mettre à jour la version dans ce fichier.
+. Créer un tag Git annoté correspondant à la version stable.
+. Publier la release depuis le tag avec les points majeurs du changelog.
+. Vérifier que les badges, liens et documentation référencent la release correcte.
+
+== Compatibilité
+
+Les évolutions dans `MAJOR` peuvent nécessiter des changements manuels. Les évolutions dans `MINOR` et `PATCH` doivent préserver les usages existants autant que possible.
