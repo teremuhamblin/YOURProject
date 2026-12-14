@@ -1,18 +1,90 @@
 = GOVERNANCE — YOURProject
+:toc:
+
+== Informations
+
+[cols="1,3"]
+|===
+|Version |`v2.0.0`
+|Édition |Quantum‑Era Edition
+|Statut |Stable
+|===
 
 == Objectif
-Définir les règles de gestion, contribution et maintenance du projet.
 
-== Rôles
-- Maintainer : Teremu
-- Reviewer : Automatisé via CI/CD
-- Contributor : Ouvert
+Définir les règles de gestion, de contribution et de maintenance du modèle YOURProject.
+
+== Maintien du projet
+
+- *Maintainer* : propriétaire du dépôt
+- *Reviewers* : mainteneurs désignés et vérifications automatisées
+- *Contributeurs* : toute personne ayant forké le dépôt ou proposé une Pull Request
+
+Les décisions de maintenance doivent préserver le caractère minimaliste, universel et compatible avec plusieurs langages décrit dans `README.md`.
 
 == Branches
-- main : stable
-- develop : intégration
-- feature/* : développement
-- hotfix/* : corrections urgentes
 
-== Processus PR
-Voir PULL_REQUEST_TEMPLATE.md
+[cols="1,3"]
+|===
+|`main` |Branche stable et publication de référence.
+|`Dev` |Branche d'intégration protégée.
+|`feature/*` |Développement des fonctionnalités proposées.
+|`hotfix/*` |Corrections urgentes et rétrocompatibles.
+|===
+
+Toute modification doit être préparée dans une branche dédiée avant soumission vers `main` ou `Dev`.
+
+== Contributions
+
+. Forker le dépôt.
+. Créer une branche dédiée : `feature/<nom>` ou `hotfix/<nom>`.
+. Ajouter ou adapter la documentation concernée.
+. Exécuter les contrôles disponibles.
+. Pousser la branche et ouvrir une Pull Request.
+
+Les deux workflows GitHub Actions doivent être pris en compte : `ci.yml` pour la détection, le build et les tests, et `pipeline.yml` pour le build, les tests et l'étape de déploiement universelle.
+
+== Processus de Pull Request
+
+Une Pull Request doit utiliser https://github.com/teremuhamblin/YOURProject/blob/main/.github/PULL_REQUEST_TEMPLATE.md[le modèle PR du dépôt] et préciser :
+
+- l'objectif du changement
+- les fichiers et comportements modifiés
+- les tests réalisés
+- les éventuels impacts de sécurité
+- la mise à jour de la documentation
+
+La Pull Request ne doit contenir aucun secret ni donnée sensible. L'état attendu des vérifications, tests et contrôles de sécurité doit être documenté dans la section appropriée.
+
+== CI/CD
+
+Les workflows s'exécutent sur `ubuntu-latest` lors d'un `push` ou d'une `pull_request`. Ils prennent en charge Node.js, Python, Java, Go, Rust et .NET.
+
+Un langage inconnu ou des tests absents ne doivent pas être utilisés pour masquer un problème : les étapes concernées doivent rester explicites et leur comportement tolérant doit être documenté.
+
+== Versionnement
+
+Le projet suit le Semantic Versioning `MAJOR.MINOR.PATCH`.
+
+[cols="1,3"]
+|===
+|MAJOR |Modification incompatible ou refonte majeure.
+|MINOR |Fonctionnalité rétrocompatible.
+|PATCH |Correction, sécurité ou documentation liée au runtime.
+|===
+
+Les préversions utilisent `-alpha`, `-beta` ou `-rc`. Toute release doit rester cohérente avec `VERSION.adoc`, `CHANGELOG.adoc`, les tags Git et la documentation.
+
+== Releases
+
+Avant une release :
+
+. Vérifier que la branche ciblée passe intégralement la CI.
+. Mettre à jour `CHANGELOG.adoc` et `VERSION.adoc` si nécessaire.
+. Créer le tag Git correspondant.
+. Publier la release avec les points majeurs du changelog.
+. Vérifier les badges, liens et documentation.
+
+== Licence
+
+Les contributions restent soumises aux termes du fichier `LICENSE` du dépôt.
