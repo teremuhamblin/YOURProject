@@ -1,19 +1,77 @@
 = MODULES — YOURProject
+:toc:
 
-== Python
-src/python/main.py
+== Informations
 
-== Node.js
-src/node/index.js
+[cols="1,3"]
+|===
+|Version |`v2.0.0`
+|Édition |Quantum‑Era Edition
+|===
 
-== Java
-src/java/Main.java
+YOURProject est un modèle universel. Il ne fournit pas un module applicatif obligatoire : le langage et les fichiers de votre projet déterminent les opérations exécutées par GitHub Actions.
 
-== Go
-src/go/main.go
+== Workflows
 
-== Rust
-src/rust/main.rs
+[cols="1,3"]
+|===
+|`ci.yml` |Détection du langage, puis build et tests.
+|`pipeline.yml` |Détection du langage, build, tests et étape de déploiement sur `main`.
+|===
 
-== .NET
-src/dotnet/Program.cs
+Les workflows s'exécutent sur `ubuntu-latest` lors d'un `push` ou d'une `pull_request`.
+
+== Langages pris en charge
+
+[cols="1,2,2"]
+|===
+|Langage |Détection |Actions
+
+|Node.js
+|`package.json`
+|`npm install`, puis `npm test`
+
+|Python
+|`requirements.txt`
+|`pip install -r requirements.txt`, puis `pytest`
+
+|Java
+|`*.java` à la racine
+|`javac *.java`
+
+|Go
+|`go.mod`
+|`go build ./...`, puis `go test ./...`
+
+|Rust
+|`Cargo.toml`
+|`cargo build`, puis `cargo test`
+
+|.NET
+|`*.csproj`
+|`dotnet build`, puis `dotnet test`
+|===
+
+== Structure attendue
+
+[source,text]
+----
+YOURProject/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── pipeline.yml
+├── src/                    # Optionnel
+├── LICENSE
+└── README.md
+----
+
+Placez les fichiers du projet à la racine du dépôt et ajoutez le fichier de dépendances correspondant au langage détecté.
+
+== Comportement tolérant
+
+Si aucun langage pris en charge n'est détecté, les workflows affichent un message explicite et passent l'étape concernée. Les tests absents ou incomplets ne doivent pas empêcher inutilement l'ensemble du pipeline ; les commandes propres au projet peuvent être ajustées dans les blocs `case` des workflows.
+
+== Déploiement
+
+`pipeline.yml` contient une étape universelle de déploiement exécutée uniquement lors d'un push sur `main`. Elle affiche un message de remplacement : une commande de déploiement réelle doit être configurée pour chaque projet.
