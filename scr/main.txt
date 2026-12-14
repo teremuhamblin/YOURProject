@@ -1,1 +1,75 @@
+YOURProject
+Template GitHub universel — v2.0.0 Quantum-Era Edition
 
+A PROPOS
+--------
+YOURProject est un modèle minimaliste pour démarrer un projet dans différents langages. GitHub Actions détecte l'environnement à partir des fichiers présents à la racine, puis exécute les étapes de build et de test adaptées.
+
+DEMARRAGE RAPIDE
+----------------
+1. Placez les fichiers de votre projet à la racine du dépôt.
+2. Ajoutez le fichier de configuration ou de dépendances correspondant :
+   package.json, requirements.txt, fichiers .java, go.mod, Cargo.toml ou
+   fichiers .csproj.
+3. Vérifiez que GitHub Actions est activé dans les paramètres du dépôt.
+4. Poussez vos changements ou ouvrez une Pull Request.
+5. Consultez les résultats dans l'onglet Actions.
+
+Les workflows utilisent ubuntu-latest et se déclenchent sur push et
+pull_request.
+
+LANGAGES DETECTES
+-----------------
+Node.js : package.json
+  Installation/build : npm install
+  Tests : npm test
+
+Python : requirements.txt
+  Installation : pip install -r requirements.txt
+  Tests : pytest
+
+Java : fichiers *.java à la racine
+  Compilation : javac *.java
+  Tests : aucun test Java n'est configuré dans pipeline.yml
+
+Go : go.mod
+  Build : go build ./...
+  Tests : go test ./...
+
+Rust : Cargo.toml
+  Build : cargo build
+  Tests : cargo test
+
+.NET : fichiers *.csproj
+  Build : dotnet build
+  Tests : dotnet test
+
+WORKFLOWS
+---------
+ci.yml
+  Détecte le langage, puis lance l'installation et le build. Il exécute aussi
+  npm test pour Node.js et pytest pour Python. Pour Java, Go, Rust et .NET, ce
+  workflow ne lance que la compilation ou le build.
+
+pipeline.yml
+  Sépare la détection, le build et les tests. L'étape de déploiement ne
+  s'exécute que lors d'un push sur main. Elle affiche actuellement un message
+  générique : configurez une véritable commande de déploiement pour votre
+  projet avant de vous y fier.
+
+COMPORTEMENT DES TESTS
+----------------------
+Pour plusieurs langages, pipeline.yml poursuit le workflow si la commande de
+ test échoue en affichant « No tests ». Comme cette tolérance couvre aussi les
+ erreurs de test, vérifiez les journaux Actions afin de distinguer l'absence
+de tests d'un véritable échec.
+
+Un langage non reconnu est signalé et les étapes correspondantes sont
+ignorées. Les workflows recherchent les fichiers de détection à la racine ;
+adaptez leurs blocs de commandes si votre projet utilise une autre structure.
+
+LIENS UTILES
+------------
+Documentation : https://teremuhamblin.github.io/YOURProject/
+Code source et workflows : https://github.com/teremuhamblin/YOURProject
+Version et historique : VERSION.adoc et CHANGELOG.adoc
