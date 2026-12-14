@@ -1,19 +1,33 @@
-= SECURITY — Zero‑Trust v1.6
+= SECURITY — Zero‑Trust v2.0.0
+:toc:
+
+== Informations
+
+[cols="1,3"]
+|===
+|Version |`v2.0.0`
+|Édition |Quantum‑Era Edition
+|Statut |Active
+|===
 
 == Principes
 - Vérification continue
 - Segmentation des pipelines
 - Aucun accès implicite
 - Secrets isolés
+- Accès au dépôt limité au strict nécessaire
 
 == CI/CD
-- Analyse CodeQL
-- Scan Trivy
-- Semgrep
-- Jobs isolés
+- Détection automatique du langage
+- Build et tests exécutés dans des jobs isolés sur Ubuntu
+- Support Node.js, Python, Java, Go, Rust et .NET
+- Déploiement conditionné à un push sur `main`
+- Aucune commande de déploiement réelle n'est validée tant qu'elle n'a pas été configurée explicitement
 
 == Dépendances
-Audit automatique via pipeline.
+Les dépendances sont installées uniquement après détection du langage et doivent être auditées régulièrement. Toute nouvelle dépendance doit être justifiée et vérifiée avant intégration.
 
 == Vulnérabilités
-Rapport via GitHub Security.
+Les vulnérabilités doivent être rapportées via GitHub Security. Elles sont évaluées selon leur impact, leur exploitabilité et leur exposition, puis traitées selon leur priorité.
+
+Ne publiez jamais de secrets, jetons ou données sensibles dans une issue, une pull request ou le dépôt.
