@@ -1,41 +1,113 @@
-###### README.md >> markdown 
+<div align="center">
+
+# YOURProject ⚡
+
+**Template GitHub minimaliste, universel et compatible avec tous les langages.**
+
+---
 
 [![Universal Pipeline](https://github.com/teremuhamblin/YOURProject/actions/workflows/pipeline.yml/badge.svg)](https://github.com/teremuhamblin/YOURProject/actions/workflows/pipeline.yml)
-
-# YOURProject ⚡  
-
->>Template GitHub minimaliste, universel et compatible avec tous les langages.
-
-### 🎯 Objectif
-
-Fournir une base propre, légère et immédiatement fonctionnelle pour démarrer un projet dans **n’importe quel langage**.  
-Le workflow CI détecte automatiquement le type de projet et exécute les commandes adaptées.
-
-### 📁 Structure
-
-```text
->> VOIR LA STRUCTURE a la racine
-```
-
-### ⚙️ Fonctionnement du workflow CI
-
 [![Universal CI](https://github.com/teremuhamblin/YOURProject/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/YOURProject/actions/workflows/ci.yml)
 
+---
+
+[![Licence](https://img.shields.io/github/license/teremuhamblin/YOURProject)](./LICENSE)
+[![Site](https://img.shields.io/badge/docs-GitHub%20Pages-green)](https://teremuhamblin.github.io/YOURProject/)
+
+---
+
+[Documentation](https://teremuhamblin.github.io/YOURProject/) · [Signaler un bug](https://github.com/teremuhamblin/YOURProject/issues) · [Proposer une amélioration](https://github.com/teremuhamblin/YOURProject/issues)
+
+</div>
+
+---
+
+## 📖 Sommaire
+
+- [Présentation](#-présentation)
+- [Fonctionnalités](#-fonctionnalités)
+- [Démarrage rapide](#-démarrage-rapide)
+- [Structure du dépôt](#-structure-du-dépôt)
+- [Fonctionnement de la CI](#️-fonctionnement-de-la-ci)
+- [Langages pris en charge](#-langages-pris-en-charge)
+- [Contribuer](#-contribuer)
+- [Licence](#-licence)
+
+## 🎯 Présentation
+
+YOURProject fournit une base propre, légère et immédiatement fonctionnelle pour démarrer un projet dans **n'importe quel langage**. Le workflow CI détecte automatiquement le type de projet et exécute les commandes de build et de test adaptées, sans configuration préalable.
+
+## ✨ Fonctionnalités
+
+- **Universel** : aucun langage imposé.
+- **Zéro configuration** : détection automatique du langage dans `src/`.
+- **Tolérant** : si le langage n'est pas reconnu, le workflow se termine sans erreur.
+- **Léger** : uniquement GitHub Actions, sans dépendance externe.
+- **Documenté** : site publié sur GitHub Pages.
+
+## 🚀 Démarrage rapide
+
+1. Cliquez sur **Use this template** (ou clonez le dépôt) :
+   ```bash
+   git clone https://github.com/teremuhamblin/YOURProject.git
+   cd YOURProject
+   ```
+2. Placez votre code source dans `src/`.
+3. Ajoutez le fichier de dépendances de votre langage (`package.json`, `requirements.txt`, `pom.xml`, `go.mod`, etc.).
+4. Poussez vos modifications : la CI se lance automatiquement.
+5. Vérifiez le résultat dans l'onglet **Actions** du dépôt.
+
+> **Prérequis** : GitHub Actions doit être activé (Settings → Actions).
+
+## 📁 Structure du dépôt
+
 ```text
-- Détection automatique du langage dans `src/`  
-- Exécution des commandes de build/test correspondantes  
-- Si le langage n’est pas reconnu → le workflow passe proprement  
-- Compatible avec : Node.js, Python, Java, Ruby, PHP, Go, Rust, .NET, etc.
+YOURProject/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml          # Détection du langage, build et tests
+│       └── pipeline.yml    # Pipeline global
+├── src/                    # Votre code source
+├── LICENSE
+└── README.md
 ```
 
-### 🔗 Site du projet
+> Adaptez cet arbre à la structure réelle du dépôt.
 
->>https://teremuhamblin.github.io/YOURProject/
+## ⚙️ Fonctionnement de la CI
 
-### 📜 Licence
+| Étape | Description |
+|-------|-------------|
+| 1. Détection | Analyse de `src/` pour identifier le langage |
+| 2. Build | Exécution de la commande de build correspondante |
+| 3. Test | Exécution des tests, si disponibles |
+| 4. Fallback | Langage inconnu : le workflow réussit sans rien exécuter |
 
-```md
->>VOIR A LA RACINE DU PROJET
-```
+## 🧩 Langages pris en charge
 
-- Libre d’utilisation et de modification.
+| Langage | Fichier détecté (exemple) |
+|---------|---------------------------|
+| Node.js | `package.json` |
+| Python | `requirements.txt`, `pyproject.toml` |
+| Java | `pom.xml`, `build.gradle` |
+| Go | `go.mod` |
+| Rust | `Cargo.toml` |
+| Ruby | `Gemfile` |
+| PHP | `composer.json` |
+| .NET | `*.csproj`, `*.sln` |
+
+> Adaptez ce tableau aux fichiers réellement détectés par votre `ci.yml`.
+
+## 🤝 Contribuer
+
+Les contributions sont les bienvenues :
+
+1. Forkez le dépôt.
+2. Créez une branche : `git checkout -b feature/ma-fonctionnalite`.
+3. Commitez : `git commit -m "feat: ma fonctionnalité"`.
+4. Poussez : `git push origin feature/ma-fonctionnalite`.
+5. Ouvrez une Pull Request.
+
+## 📜 Licence
+
+Ce projet est libre d'utilisation et de modification, selon les termes du fichier [LICENSE](./LICENSE).
