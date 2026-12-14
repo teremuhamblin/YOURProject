@@ -31,21 +31,22 @@
 - [Version](#-version)
 - [Démarrage rapide](#-démarrage-rapide)
 - [Structure du dépôt](#-structure-du-dépôt)
-- [Fonctionnement de la CI](#️-fonctionnement-de-la-ci)
+- [Fonctionnement des workflows](#️-fonctionnement-des-workflows)
 - [Langages pris en charge](#-langages-pris-en-charge)
 - [Contribuer](#-contribuer)
 - [Licence](#-licence)
 
 ## 🎯 Présentation
 
-YOURProject fournit une base propre, légère et immédiatement fonctionnelle pour démarrer un projet dans **n'importe quel langage**. Le workflow CI détecte automatiquement le type de projet et exécute les commandes de build et de test adaptées, sans configuration préalable.
+YOURProject fournit une base propre, légère et immédiatement fonctionnelle pour démarrer un projet dans **n'importe quel langage**. Les workflows GitHub Actions détectent automatiquement les principaux environnements depuis la racine du dépôt et exécutent les commandes adaptées. Les workflows se déclenchent lors d'un push ou d'une pull request.
 
 ## ✨ Fonctionnalités
 
 - **Universel** : aucun langage imposé.
-- **Zéro configuration** : détection automatique du langage dans `src/`.
-- **Tolérant** : si le langage n'est pas reconnu, le workflow se termine sans erreur.
-- **Léger** : uniquement GitHub Actions, sans dépendance externe.
+- **Détection automatique** : reconnaissance de Node.js, Python, Java, Go, Rust et .NET.
+- **CI dédiée** : la workflow `ci.yml` exécute les étapes de build et de test.
+- **Pipeline complet** : `pipeline.yml` sépare les étapes de détection, build, test et déploiement.
+- **Tolérant** : langage inconnu ou tests absents, les étapes incomplètes sont signalées sans bloquer inutilement le pipeline.
 - **Documenté** : site publié sur GitHub Pages.
 
 ## 📦 Version
@@ -67,9 +68,9 @@ Les releases utilisent le format `MAJOR.MINOR.PATCH` : les changements incompati
    git clone https://github.com/teremuhamblin/YOURProject.git
    cd YOURProject
    ```
-2. Placez votre code source dans `src/`.
-3. Ajoutez le fichier de dépendances de votre langage (`package.json`, `requirements.txt`, `pom.xml`, `go.mod`, etc.).
-4. Poussez vos modifications : la CI se lance automatiquement.
+2. Placez les fichiers de votre projet à la racine du dépôt.
+3. Ajoutez le fichier de dépendances de votre langage (`package.json`, `requirements.txt`, `pom.xml`, `build.gradle`, `go.mod`, `Cargo.toml` ou `*.csproj`).
+4. Poussez vos modifications : les workflows se lancent automatiquement.
 5. Vérifiez le résultat dans l'onglet **Actions** du dépôt.
 
 > **Prérequis** : GitHub Actions doit être activé (Settings → Actions).
@@ -80,38 +81,42 @@ Les releases utilisent le format `MAJOR.MINOR.PATCH` : les changements incompati
 YOURProject/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml          # Détection du langage, build et tests
-│       └── pipeline.yml    # Pipeline global
-├── src/                    # Votre code source
+│       ├── ci.yml          # Détection, build et tests
+│       └── pipeline.yml    # Détection, build, test et déploiement
+├── src/                    # Code source optionnel
 ├── LICENSE
 └── README.md
 ```
 
-> Adaptez cet arbre à la structure réelle du dépôt.
+> Adaptez cette structure à votre projet réel.
 
-## ⚙️ Fonctionnement de la CI
+## ⚙️ Fonctionnement des workflows
 
-| Étape | Description |
-|-------|-------------|
-| 1. Détection | Analyse de `src/` pour identifier le langage |
-| 2. Build | Exécution de la commande de build correspondante |
-| 3. Test | Exécution des tests, si disponibles |
-| 4. Fallback | Langage inconnu : le workflow réussit sans rien exécuter |
+Les deux workflows utilisent Ubuntu et se déclenchent sur `push` ainsi que sur `pull_request`.
+
+| Workflow | Étape | Description |
+|----------|-------|-------------|
+| `ci.yml` | Détection | Recherche les fichiers de langage à la racine du dépôt |
+| `ci.yml` | Build et tests | Exécute la commande associée au langage détecté |
+| `pipeline.yml` | Détection | Recherche les mêmes environnements pris en charge |
+| `pipeline.yml` | Build | Installe les dépendances ou construit le projet |
+| `pipeline.yml` | Test | Exécute les tests disponibles |
+| `pipeline.yml` | Déploiement | Affiche uniquement une étape universelle sur `main` ; à remplacer par la commande de déploiement réelle |
+
+Si aucun langage reconnu n'est détecté, la commande connue comme fallback affiche un message et poursuit l'exécution.
 
 ## 🧩 Langages pris en charge
 
-| Langage | Fichier détecté (exemple) |
-|---------|---------------------------|
-| Node.js | `package.json` |
-| Python | `requirements.txt`, `pyproject.toml` |
-| Java | `pom.xml`, `build.gradle` |
-| Go | `go.mod` |
-| Rust | `Cargo.toml` |
-| Ruby | `Gemfile` |
-| PHP | `composer.json` |
-| .NET | `*.csproj`, `*.sln` |
+| Langage | Fichier détecté (exemple) | Build ou test |
+|---------|---------------------------|---------------|
+| Node.js | `package.json` | `npm install`, `npm test` |
+| Python | `requirements.txt` | `pip install -r requirements.txt`, `pytest` |
+| Java | `*.java` | `javac *.java` |
+| Go | `go.mod` | `go build ./...`, `go test ./...` |
+| Rust | `Cargo.toml` | `cargo build`, `cargo test` |
+| .NET | `*.csproj` | `dotnet build`, `dotnet test` |
 
-> Adaptez ce tableau aux fichiers réellement détectés par votre `ci.yml`.
+> D'autres langages peuvent être ajoutés dans les blocs `case` des workflows.
 
 ## 🤝 Contribuer
 
