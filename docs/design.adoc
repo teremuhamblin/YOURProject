@@ -1,6 +1,8 @@
-= Design — Architecture Quantum‑Era
+= Conception — YOURProject
+:toc:
 
-Principes de conception :
-- Modularité
-- Sécurité
-- Compatibilité multi‑langages
+== Principes
+* *Universel* : aucun langage imposé, détection par fichiers marqueurs.
+* *Rapide* : Ubuntu uniquement, pas de runner macOS.
+* *Tolérant* : template vierge ou tests absents = étapes ignorées proprement, jamais d'échec artificiel.
+* *Minimal* : deux workflows, un script de détection partagé, des actions officielles.

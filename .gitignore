@@ -1,0 +1,29 @@
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Node
+node_modules/
+dist/
+
+# Python
+__pycache__/
+.venv/
+*.egg-info/
+
+# Java / Go / Rust / .NET / C++
+target/
+.gradle/
+bin/
+obj/
+build/
+cmake-build-*/

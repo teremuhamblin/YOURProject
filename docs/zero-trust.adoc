@@ -1,3 +1,7 @@
-= Zero‑Trust v1.6 — YOURProject
+= Zero-Trust — YOURProject
+:toc:
 
-Politique complète Zero‑Trust appliquée au pipeline.
+* Permissions GitHub Actions minimales (`contents: read`).
+* Aucun secret requis par défaut ; n'ajoutez que les secrets nécessaires, via les paramètres du dépôt.
+* Actions officielles uniquement, tenues à jour par Dependabot.
+* Signalement de vulnérabilité : voir link:../.github/SECURITY.md[SECURITY.md].

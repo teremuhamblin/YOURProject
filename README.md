@@ -4,7 +4,7 @@
 
 **Template GitHub minimaliste, universel et compatible avec tous les langages.**
 
-**Version stable : `v2.0.0` — Quantum-Era Edition**
+**Version stable : `v2.1.0` — Quantum-Era Edition**
 
 ---
 
@@ -13,12 +13,14 @@
 
 ---
 
-[![Licence](https://img.shields.io/github/license/teremuhamblin/YOURProject)](./LICENSE)
-[![Site](https://img.shields.io/badge/docs-GitHub%20Pages-green)](https://teremuhamblin.github.io/YOURProject/)
+[![Licence BSD-2-Clause](https://img.shields.io/badge/licence-BSD--2--Clause-blue.svg)](./LICENSE)
+[![Ubuntu](https://img.shields.io/badge/CI-Ubuntu-E95420.svg)](.github/workflows/ci.yml)
+[![Langages](https://img.shields.io/badge/langages-Node%20·%20Python%20·%20Java%20·%20Go%20·%20Rust%20·%20.NET%20·%20C%2FC%2B%2B-7c3aed.svg)](#-langages-pris-en-charge)
+[![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/YOURProject?color=brightgreen)](https://github.com/teremuhamblin/YOURProject/commits/main)
 
 ---
 
-[Documentation](https://teremuhamblin.github.io/YOURProject/) · [Signaler un bug](https://github.com/teremuhamblin/YOURProject/issues) · [Proposer une amélioration](https://github.com/teremuhamblin/YOURProject/issues)
+[📚 Documentation](docs/overview.adoc) · [🐞 Signaler un bug](https://github.com/teremuhamblin/YOURProject/issues) · [💡 Proposer une amélioration](https://github.com/teremuhamblin/YOURProject/issues) · [🛡️ Sécurité](.github/SECURITY.md)
 
 </div>
 
@@ -47,15 +49,16 @@ YOURProject fournit une base propre, légère et immédiatement fonctionnelle po
 - **CI dédiée** : la workflow `ci.yml` exécute les étapes de build et de test.
 - **Pipeline complet** : `pipeline.yml` sépare les étapes de détection, build, test et déploiement.
 - **Tolérant** : langage inconnu ou tests absents, les étapes incomplètes sont signalées sans bloquer inutilement le pipeline.
-- **Documenté** : site publié sur GitHub Pages.
+- **Rapide** : Ubuntu uniquement, aucun runner macOS.
+- **Documenté** : architecture, modules, CI/CD et Zero-Trust en AsciiDoc.
 
 ## 📦 Version
 
 | Élément | Valeur |
 |---------|--------|
-| Release stable | `v2.0.0` |
+| Release stable | `v2.1.0` |
 | Édition | Quantum-Era Edition |
-| Schéma | [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) |
+| Schéma | [Semantic Versioning 2.0.0](https://semver.org/spec/v2.1.0.html) |
 | Détails | [VERSION.adoc](./VERSION.adoc) |
 | Historique | [CHANGELOG.adoc](./CHANGELOG.adoc) |
 
@@ -80,12 +83,29 @@ Les releases utilisent le format `MAJOR.MINOR.PATCH` : les changements incompati
 ```text
 YOURProject/
 ├── .github/
-│   └── workflows/
-│       ├── ci.yml          # Détection, build et tests
-│       └── pipeline.yml    # Détection, build, test et déploiement
-├── src/                    # Code source optionnel
-├── LICENSE
+│   ├── scripts/
+│   │   └── detect-language.sh   # Détection partagée du langage
+│   ├── workflows/
+│   │   ├── ci.yml               # Détection, build et tests
+│   │   └── pipeline.yml         # Détection, build, tests, déploiement
+│   ├── ISSUE_TEMPLATE/          # Modèles d'issues
+│   ├── SECURITY.md              # Politique de sécurité
+│   └── dependabot.yml           # Mises à jour des actions
+├── docs/                        # Documentation AsciiDoc
+├── src/                         # Votre code source
+├── ARCHITECTURE.adoc · MODULES.adoc · GOVERNANCE.adoc
+├── SECURITY.adoc · VERSION.adoc · CHANGELOG.adoc
+├── LICENSE                      # BSD-2-Clause
 └── README.md
+```
+
+```mermaid
+flowchart LR
+    A[📦 Votre code à la racine] --> B[🔎 detect-language.sh]
+    B --> C[⚙️ Environnement officiel du langage]
+    C --> D[🏗️ Build]
+    D --> E[🧪 Tests]
+    E --> F[🚀 Déploiement sur main]
 ```
 
 > Adaptez cette structure à votre projet réel.
@@ -111,10 +131,11 @@ Si aucun langage reconnu n'est détecté, la commande connue comme fallback affi
 |---------|---------------------------|---------------|
 | Node.js | `package.json` | `npm install`, `npm test` |
 | Python | `requirements.txt` | `pip install -r requirements.txt`, `pytest` |
-| Java | `*.java` | `javac *.java` |
+| Java | `pom.xml` ou Gradle | `mvn verify` / `gradle build` |
 | Go | `go.mod` | `go build ./...`, `go test ./...` |
 | Rust | `Cargo.toml` | `cargo build`, `cargo test` |
-| .NET | `*.csproj` | `dotnet build`, `dotnet test` |
+| .NET | `*.csproj` / `*.sln` | `dotnet build`, `dotnet test` |
+| C/C++ | `CMakeLists.txt` | CMake + CTest |
 
 > D'autres langages peuvent être ajoutés dans les blocs `case` des workflows.
 
@@ -130,4 +151,4 @@ Les contributions sont les bienvenues :
 
 ## 📜 Licence
 
-Ce projet est libre d'utilisation et de modification, selon les termes du fichier [LICENSE](./LICENSE).
+Ce projet est distribué sous licence [BSD-2-Clause](./LICENSE).

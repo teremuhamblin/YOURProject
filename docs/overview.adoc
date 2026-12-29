@@ -1,3 +1,14 @@
-= Overview — YOURProject
+= Vue d'ensemble — YOURProject
+:toc:
 
-Documentation centrale du projet.
+YOURProject est un template GitHub universel : déposez le code de votre projet à la racine, les workflows détectent le langage et lancent build et tests sur Ubuntu.
+
+== Langages détectés
+Node.js, Python, Java, Go, Rust, .NET et C/C++ (CMake). Voir link:../README.md[README] pour le tableau complet.
+
+== Documentation
+* link:ci-cd.adoc[CI/CD]
+* link:pipeline.adoc[Pipeline]
+* link:modules.adoc[Modules]
+* link:design.adoc[Conception]
+* link:zero-trust.adoc[Zero-Trust]

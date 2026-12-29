@@ -7,3 +7,10 @@
 * Ajout pipeline CI/CD durci
 * Normalisation multi‑langages
 * Ajout politique Zero‑Trust
+
+== v2.1.0 — 2026-12-29
+* Workflows réparés : actions/checkout v7, détection unifiée (.github/scripts/detect-language.sh), setup officiel par langage, Ubuntu uniquement (pas de macOS)
+* Détection corrigée : go.mod, Cargo.toml, pom.xml/Gradle, pyproject.toml et CMake (C/C++)
+* README refondu : sommaire, badges colorés, diagramme Mermaid, structure complète
+* Ajout SECURITY.md, CODE_OF_CONDUCT.md, Dependabot, .gitignore, .editorconfig, .gitattributes
+* Documentation docs/ complétée ; scr/ renommé en src/

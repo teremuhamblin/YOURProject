@@ -1,3 +1,16 @@
 = Modules — YOURProject
+:toc:
 
-Documentation détaillée des modules multi‑langages.
+Le template ne fournit pas de module applicatif : votre code vit à la racine (ou dans `src/`), et les workflows s'adaptent au langage détecté.
+
+[cols="1,2,2"]
+|===
+|Langage |Marqueur |Build / tests
+|Node.js |`package.json` |`npm ci`, `npm test --if-present`
+|Python |`requirements.txt` ou `pyproject.toml` |`pip install`, `pytest` si des tests existent
+|Java |`pom.xml` ou Gradle |`mvn verify` / `gradle build`
+|Go |`go.mod` |`go build ./...`, `go test ./...`
+|Rust |`Cargo.toml` |`cargo build`, `cargo test`
+|.NET |`*.csproj` / `*.sln` |`dotnet build`, `dotnet test`
+|C/C++ |`CMakeLists.txt` |CMake + CTest
+|===

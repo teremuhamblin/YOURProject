@@ -1,15 +1,14 @@
-= PIPELINE — CI/CD Quantum‑Era
+= Pipeline — YOURProject
+:toc:
 
 == Étapes
-1. Détection du langage
-2. Build
-3. Tests
-4. Lint
-5. Analyse sécurité
-6. Artefacts
-7. Déploiement (optionnel)
+1. Détection du langage (`.github/scripts/detect-language.sh`)
+2. Installation de l'environnement officiel (setup-node, setup-python, setup-java, setup-go, rust-toolchain, setup-dotnet)
+3. Build
+4. Tests (ignorés proprement si aucun test n'existe)
+5. Déploiement sur `main` : étape générique à remplacer par votre commande réelle
 
 == Sécurité
-Jobs isolés
-Secrets protégés
-Scan CodeQL + Trivy + Semgrep
+* Permissions minimales (`contents: read`)
+* Aucun secret requis par défaut
+* Actions officielles, mises à jour par Dependabot
