@@ -2,73 +2,78 @@ name: Universal Pipeline
 
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   pipeline:
+    name: 🚀 Pipeline (Ubuntu)
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      # --- Detect language ---
-      - name: Detect language
+      - uses: actions/checkout@v7
+      - name: 🔎 Détecter le langage
+        id: detect
+        run: echo "lang=$(bash .github/scripts/detect-language.sh)" >> "$GITHUB_OUTPUT"
+      - name: 🟢 Node.js
+        if: steps.detect.outputs.lang == 'NODE'
+        uses: actions/setup-node@v6
+        with: { node-version: "22", cache: npm }
+      - name: 🐍 Python
+        if: steps.detect.outputs.lang == 'PYTHON'
+        uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: ☕ Java
+        if: steps.detect.outputs.lang == 'JAVA'
+        uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "21" }
+      - name: 🐹 Go
+        if: steps.detect.outputs.lang == 'GO'
+        uses: actions/setup-go@v6
+        with: { go-version: stable }
+      - name: 🦀 Rust
+        if: steps.detect.outputs.lang == 'RUST'
+        uses: dtolnay/rust-toolchain@stable
+      - name: 🟣 .NET
+        if: steps.detect.outputs.lang == 'DOTNET'
+        uses: actions/setup-dotnet@v5
+        with: { dotnet-version: "8.0.x" }
+      - name: 🏗️ Build
+        env:
+          LANG: ${{ steps.detect.outputs.lang }}
         run: |
-          echo "Detecting project language..."
-          if [ -f package.json ]; then
-            echo "NODE" > lang.txt
-          elif [ -f requirements.txt ]; then
-            echo "PYTHON" > lang.txt
-          elif ls *.java 1> /dev/null 2>&1; then
-            echo "JAVA" > lang.txt
-          elif ls *.go 1> /dev/null 2>&1; then
-            echo "GO" > lang.txt
-          elif ls *.rs 1> /dev/null 2>&1; then
-            echo "RUST" > lang.txt
-          elif ls *.csproj 1> /dev/null 2>&1; then
-            echo ".NET" > lang.txt
-          else
-            echo "UNKNOWN" > lang.txt
-          fi
-          echo "Detected: $(cat lang.txt)"
-
-      # --- Build ---
-      - name: Build
-        run: |
-          LANG=$(cat lang.txt)
-          echo "Building for $LANG"
-
-          case $LANG in
-            "NODE") npm install ;;
-            "PYTHON") pip install -r requirements.txt ;;
-            "JAVA") javac *.java ;;
-            "GO") go build ./... ;;
-            "RUST") cargo build ;;
-            ".NET") dotnet build ;;
-            *) echo "No build system detected. Skipping." ;;
+          echo "Langage détecté : $LANG"
+          case "$LANG" in
+            NODE) npm ci || npm install ;;
+            PYTHON) [ -f requirements.txt ] && pip install -r requirements.txt || echo "Pas de requirements.txt" ;;
+            JAVA) [ -f pom.xml ] && mvn -B -DskipTests package || ./gradlew assemble || gradle assemble ;;
+            GO) go build ./... ;;
+            RUST) cargo build ;;
+            DOTNET) dotnet build ;;
+            CPP) cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build ;;
+            *) echo "ℹ️ Aucun langage reconnu : build ignoré (template vierge)." ;;
           esac
-
-      # --- Test ---
-      - name: Test
+      - name: 🧪 Tests
+        env:
+          LANG: ${{ steps.detect.outputs.lang }}
         run: |
-          LANG=$(cat lang.txt)
-          echo "Testing for $LANG"
-
-          case $LANG in
-            "NODE") npm test || echo "No tests" ;;
-            "PYTHON") pytest || echo "No tests" ;;
-            "JAVA") echo "No Java tests configured" ;;
-            "GO") go test ./... || echo "No tests" ;;
-            "RUST") cargo test || echo "No tests" ;;
-            ".NET") dotnet test || echo "No tests" ;;
-            *) echo "No test system detected. Skipping." ;;
+          case "$LANG" in
+            NODE) npm test --if-present ;;
+            PYTHON)
+              pip install pytest
+              if [ -d tests ] || compgen -G "test_*.py" > /dev/null; then pytest -q; else echo "Aucun test Python, étape ignorée."; fi ;;
+            JAVA) [ -f pom.xml ] && mvn -B test || ./gradlew test || gradle test ;;
+            GO) go test ./... ;;
+            RUST) cargo test ;;
+            DOTNET) dotnet test ;;
+            CPP) ctest --test-dir build --output-on-failure ;;
+            *) echo "ℹ️ Aucun langage reconnu : tests ignorés." ;;
           esac
-
-      # --- Deploy ---
-      - name: Deploy
+      - name: 🚀 Déploiement (à configurer)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          echo "Deploying project..."
-          echo "This is a universal deploy step."
-          echo "Replace with your real deploy command."
+          echo "Étape de déploiement du template : remplacez-la par votre commande réelle."
+          echo "Langage : ${{ steps.detect.outputs.lang }}"
