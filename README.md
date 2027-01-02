@@ -152,3 +152,11 @@ Les contributions sont les bienvenues :
 ## 📜 Licence
 
 Ce projet est distribué sous licence [BSD-2-Clause](./LICENSE).
+
+## ✅ Checklist d'adoption du template
+
+- [ ] Remplacer toutes les occurrences du nom du template (badges, liens d'issues, workflows) par le nom du nouveau projet.
+- [ ] Supprimer les workflows des langages non utilisés plutôt que de les laisser échouer en CI.
+- [ ] Adapter `CODEOWNERS`, la politique de sécurité et les modèles d'issues aux mainteneurs réels.
+- [ ] Activer la protection de `main` : checks requis verts et historique linéaire, avant le premier merge.
+- [ ] Vérifier qu'aucun badge ne pointe encore vers le dépôt du template.
